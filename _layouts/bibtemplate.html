@@ -1,0 +1,26 @@
+---
+---
+
+<div class="pub-entry" data-pub-searchable>
+  {% if entry.preview %}
+  {% capture preview_src %}/images/publications/{{ entry.preview }}{% endcapture %}
+  {% if entry.url %}<a class="pub-thumbnail" href="{{ entry.url }}" target="_blank" rel="noopener" aria-label="Open {{ entry.title | escape }}">{% else %}<div class="pub-thumbnail">{% endif %}
+    <img src="{{ preview_src | relative_url }}" alt="Preview for {{ entry.title | escape }}" loading="lazy">
+  {% if entry.url %}</a>{% else %}</div>{% endif %}
+  {% endif %}
+
+  <div class="pub-content">
+  <div class="publication-reference">{{ reference | replace: 'Jung, D.', '<strong>Jung, D.</strong>' | replace: 'Jung, Donghwi', '<strong>Jung, Donghwi</strong>' }}</div>
+
+  <div class="pub-actions">
+    {% if entry.url %}
+    <a href="{{ entry.url }}" target="_blank" rel="noopener" class="btn-pill btn-paper">Paper</a>
+    {% endif %}
+    <button class="btn-pill btn-bib" data-toggle-target="bib-{{ entry.key }}">BIB</button>
+  </div>
+
+  <div class="pub-collapse" id="bib-{{ entry.key }}">
+    <pre>{{ entry.bibtex }}</pre>
+  </div>
+  </div>
+</div>
